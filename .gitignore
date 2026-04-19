@@ -1,0 +1,6 @@
+.cache/
+*.hwp
+LAW_OC*
+.env
+.DS_Store
+__pycache__/

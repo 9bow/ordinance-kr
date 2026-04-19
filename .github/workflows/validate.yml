@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout ordinance-kr
+        uses: actions/checkout@v4
+        with:
+          path: ordinance-kr
+
+      - name: Checkout legalize-pipeline
+        uses: actions/checkout@v4
+        with:
+          repository: legalize-kr/legalize-pipeline
+          path: legalize-pipeline
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r legalize-pipeline/requirements.txt
+
+      - name: Run validation
+        env:
+          WORKSPACE_ROOT: ${{ github.workspace }}
+        run: |
+          cd legalize-pipeline
+          python -m ordinances.validate
